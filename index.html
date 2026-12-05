@@ -61,6 +61,17 @@ h2{font-size:clamp(24px,2.8vw,32px);line-height:1.12;margin:0 0 6px;text-wrap:ba
 .lede{color:var(--mut);margin:0 0 18px;max-width:72ch}
 section.band+section.band{border-top:1px solid var(--line)}
 .alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.rangebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.rangebar label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.dt{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;color-scheme:light dark}
+.dt:focus-visible{outline:2px solid var(--blue2);outline-offset:1px}
+.rangebar .seg{margin:0;flex-wrap:wrap;background:var(--bg)}
+.rlede{font-size:17px;margin:6px 0 14px;max-width:80ch}
+.rk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.rk div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rk .lab{font-size:13px;color:var(--mut)}.rk b{display:block;font-size:22px;white-space:nowrap}.rk small{font-size:12px;color:var(--mut)}
+@media(max-width:900px){.rk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.rk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .al{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px;border-left:5px solid var(--line)}
 .al.r{border-left-color:var(--red)}.al.a{border-left-color:var(--amber)}.al.g{border-left-color:var(--green)}
 .al b{font-size:16px}.al .d{color:var(--mut);font-size:14px}.al .do{font-size:14px}
@@ -103,7 +114,7 @@ footer p{max-width:80ch;margin:6px 0}
 </head>
 <body>
 <nav class="top" aria-label="หัวข้อ"><b>Warrix Live</b><div class="links">
-<a href="#now">ตอนนี้</a><a href="#alerts">สัญญาณเตือน</a><a href="#trend">แนวโน้ม</a><a href="#teams">ทีม &amp; รอบไลฟ์</a><a href="#timing">ช่วงเวลา</a><a href="#products">สินค้า</a><a href="#months">รายเดือน</a><a href="#plan">เป้า 2027</a></div></nav>
+<a href="#now">ตอนนี้</a><a href="#alerts">สัญญาณเตือน</a><a href="#trend">เลือกช่วงวันที่</a><a href="#teams">ทีม &amp; รอบไลฟ์</a><a href="#timing">ช่วงเวลา</a><a href="#products">สินค้า</a><a href="#months">รายเดือน</a><a href="#plan">เป้า 2027</a></div></nav>
 
 <header class="hero band" id="now">
 <div class="wrap">
@@ -131,26 +142,36 @@ footer p{max-width:80ch;margin:6px 0}
 </div></section>
 
 <section class="band" id="trend"><div class="wrap">
-<h2 id="trendTitle">ยอดไลฟ์รายวัน 60 วัน</h2>
-<p class="lede" id="trendLede"></p>
+<h2 id="trendTitle">ดูตามช่วงวันที่ที่เลือก</h2>
+<p class="lede">เลือกวันเริ่มและวันสิ้นสุดเอง หรือกดช่วงสำเร็จรูป · ตัวเลขส่วนนี้ ทีม &amp; รอบไลฟ์ และช่วงเวลา จะเปลี่ยนตามช่วงที่เลือก</p>
+<div class="rangebar">
+<label>ตั้งแต่ <input type="date" id="rf" class="dt"></label>
+<label>ถึง <input type="date" id="rt" class="dt"></label>
+<div class="seg" role="group" aria-label="ช่วงสำเร็จรูป" id="presets">
+<button type="button" data-p="today">วันนี้</button><button type="button" data-p="7">7 วัน</button><button type="button" data-p="30">30 วัน</button><button type="button" data-p="mtd">เดือนนี้</button><button type="button" data-p="prev">เดือนก่อน</button><button type="button" data-p="90">90 วัน</button><button type="button" data-p="ytd">ปีนี้</button><button type="button" data-p="all">ทั้งหมด</button>
+</div>
+</div>
+<p class="rlede" id="rLede"></p>
+<div class="rk" id="rKpis"></div>
 <div class="legend"><span><i style="background:var(--bar)"></i>ยอดรายวัน</span><span><i style="background:#e5262e"></i>วันแคมเปญ (วันเลขเบิ้ล/15/25–5)</span><span><i class="ln" style="background:var(--ink)"></i>เฉลี่ย 7 วัน</span><span><i style="background:var(--bar2)"></i>วันนี้ (ยังไม่จบวัน)</span></div>
-<div class="fig" id="dayChart" role="img" aria-label="กราฟยอดไลฟ์รายวัน 60 วันล่าสุด"></div>
+<div class="fig" id="dayChart" role="img" aria-label="กราฟยอดไลฟ์รายวันของช่วงที่เลือก"></div>
+<p class="note" id="rNote"></p>
 </div></section>
 
 <section class="band" id="teams"><div class="wrap">
 <h2>ทีมไหน รอบไหน ทำยอดต่อชั่วโมงได้ดี</h2>
 <p class="lede">ทีม A = รอบที่ชื่อไลฟ์มี (A) · ทีม MC = รอบอื่นทั้งหมด · ใช้เพื่อหาสิ่งที่ได้ผลและนำไปใช้ซ้ำ ไม่ใช่เพื่อจับผิดคน</p>
-<div class="seg" role="group" aria-label="ช่วงข้อมูล"><button type="button" data-w="d30" aria-pressed="true">30 วัน</button><button type="button" data-w="d90" aria-pressed="false">90 วัน</button></div>
+<p class="note" id="teamNote"></p>
 <div class="scroll"><table class="stack" id="teamTable"></table></div>
 <div class="grid2" style="margin-top:24px">
-<div class="card"><h3>รอบที่ยอดต่อชั่วโมงสูงสุด (30 วัน)</h3><div class="scroll"><table class="stack" id="topSes"></table></div></div>
+<div class="card"><h3>รอบที่ยอดต่อชั่วโมงสูงสุด</h3><div class="scroll"><table class="stack" id="topSes"></table></div></div>
 <div class="card"><h3>รอบที่ควรปรับ (ยอดต่อชั่วโมงต่ำสุด, 1 ชม.ขึ้นไป)</h3><div class="scroll"><table class="stack" id="lowSes"></table></div></div>
 </div>
 </div></section>
 
 <section class="band" id="timing"><div class="wrap">
 <h2 id="timingTitle">ไลฟ์ช่วงไหนได้ยอดต่อชั่วโมงดีที่สุด</h2>
-<p class="lede">ยอดต่อชั่วโมงของแต่ละช่วง 2 ชั่วโมง (30 วันล่าสุด) · ตัวเลขด้านขวาคือชั่วโมงที่ไลฟ์จริงในช่วงนั้น · แถบแดง = ช่วงที่ดีที่สุด</p>
+<p class="lede"><span id="timingRange">ยอดต่อชั่วโมงของแต่ละช่วง 2 ชั่วโมง</span> · ตัวเลขด้านขวาคือชั่วโมงที่ไลฟ์จริงในช่วงนั้น · แถบแดง = ช่วงที่ดีที่สุด</p>
 <div class="grid2">
 <div><h3 style="margin:0 0 10px;font-size:18px">ตามช่วงเวลา</h3><div class="rows" id="bandRows"></div></div>
 <div><h3 style="margin:0 0 10px;font-size:18px">ตามวันในสัปดาห์</h3><div class="rows" id="wdRows"></div>
@@ -207,7 +228,7 @@ const add=(d,k)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+k
 const dtype=(s)=>{const d=+s.slice(8,10),m=+s.slice(5,7);return d===m?'DDAY':d===15?'MIDMONTH':d>=25||d<=5?'PAYDAY':'AWO'};
 const dLabel=(d)=>+d.slice(8,10)+' '+TH[+d.slice(5,7)-1];
 const hm=(h)=>{h=((h%24)+24)%24;const H=Math.floor(h),m=Math.round((h-H)*60);return String(H).padStart(2,'0')+':'+String(m===60?59:m).padStart(2,'0')};
-let D=null,L=null,win='d30';
+let D=null,L=null;
 
 async function load(){
   try{
@@ -220,19 +241,31 @@ function model(){
   const now=L.at?L.at.replace(' ','T'):D.pulled+'T09:00';
   const today=now.slice(0,10),yday=add(today,-1);
   const nowH=+now.slice(11,13)+ +now.slice(14,16)/60;
-  const ls=(L.s||[]).map(r=>{const st=+r[0].slice(11,13)+ +r[0].slice(14,16)/60;let mins=r[2];if(r[1]===1){const el=(r[0].slice(0,10)===today?nowH-st:24-st+nowH)*60;mins=Math.max(mins,el)}return{date:r[0].slice(0,10),st,hrs:mins/60,on:r[1]===1,team:r[3],g:r[4],o:r[5],v:r[6],c:r[7],a:r[8],ti:r[9]}});
-  const ses=D.ses.map(r=>({date:r[0],st:r[1],hrs:r[2],team:r[3],g:r[4],o:r[5],v:r[6],a:r[8],ti:r[9]}));
-  const day={};for(const k in D.day){const x=D.day[k];day[k]={n:x[0],h:x[1],g:x[2],o:x[3],v:x[4]}}
+  const ls=(L.s||[]).map(r=>{const st=+r[0].slice(11,13)+ +r[0].slice(14,16)/60;let mins=r[2];if(r[1]===1){const el=(r[0].slice(0,10)===today?nowH-st:24-st+nowH)*60;mins=Math.max(mins,el)}return{date:r[0].slice(0,10),st,hrs:mins/60,on:r[1]===1,team:r[3],g:r[4],o:r[5],v:r[6],a:r[8],ti:r[9]}});
+  const day={};let ses;
+  if(D.days){D.days.forEach((x,i)=>{if(x)day[add(D.f0,i)]={n:x[0],h:x[1],g:x[2],o:x[3],v:x[4]}});ses=D.ses.map(r=>({date:add(D.f0,r[0]),st:r[1],hrs:r[2],team:r[3]?'A':'MC',g:r[4],o:r[5],v:r[6],a:r[7],ti:D.T[r[8]]||''}))}
+  else{for(const k in D.day){const x=D.day[k];day[k]={n:x[0],h:x[1],g:x[2],o:x[3],v:x[4]}}ses=D.ses.map(r=>({date:r[0],st:r[1],hrs:r[2],team:r[3],g:r[4],o:r[5],v:r[6],a:r[8],ti:r[9]}))}
   const sum=(arr)=>arr.reduce((a,s)=>({n:a.n+1,h:a.h+s.hrs,g:a.g+s.g,o:a.o+s.o,v:a.v+s.v}),{n:0,h:0,g:0,o:0,v:0});
-  const todayS=ls.filter(s=>s.date===today);
-  const tday=sum(todayS);
-  if(!day[yday]){const y=ls.filter(s=>s.date===yday);if(y.length)day[yday]=sum(y)}
+  const todayS=ls.filter(s=>s.date===today);const tday=sum(todayS);
+  const yS=ls.filter(s=>s.date===yday&&s.date>D.last);
+  if(!day[yday]&&yS.length)day[yday]=sum(yS);
   if(todayS.length)day[today]=tday;
-  const allSes=[...ls.filter(s=>s.date===today),...ses];
+  const allSes=[...ls.filter(s=>s.date>D.last),...ses];
+  const first=D.f0||Object.keys(day).sort()[0];
   const last30=Object.keys(day).filter(k=>k<today&&k>=add(today,-30));
   const d30={n:0,h:0,g:0,o:0,v:0};last30.forEach(k=>{const x=day[k];for(const f in d30)d30[f]+=x[f]});
-  return{now,today,yday,nowH,ls,ses,allSes,day,tday,todayS,d30,days30:last30.length||1};
+  return{now,today,yday,nowH,ls,ses,allSes,day,tday,todayS,d30,days30:last30.length||1,first,sesFirst:ses.length?ses.reduce((a,s)=>s.date<a?s.date:a,ses[0].date):today};
 }
+function aggSes(list){
+  const team={},band={},wd={},dt={};
+  const put=(m,k,s,f=1)=>{const o=m[k]||(m[k]=[0,0,0,0,0]);o[0]+=f===1?1:0;o[1]+=s.hrs*f;o[2]+=s.g*f;o[3]+=s.o*f;o[4]+=s.v*f};
+  list.forEach(s=>{if(s.hrs<=0)return;put(team,s.team,s);put(wd,(new Date(s.date+'T00:00:00Z').getUTCDay()+6)%7,s);put(dt,dtype(s.date),s);
+    let h=s.st;const e=s.st+s.hrs;while(h<e-1e-6){const nh=Math.min(Math.floor(h)+1,e),fr=nh-h,b=2*Math.floor((Math.floor(h)%24)/2),o=band[b]||(band[b]=[0,0,0]);o[0]+=fr;o[1]+=s.g*fr/s.hrs;o[2]+=s.v*fr/s.hrs;h=nh}});
+  return{team,band,wd,dt};
+}
+let RF=null,RT=null;
+try{const r=JSON.parse(localStorage.getItem('wxRange')||'null');if(r&&r.f&&r.t){RF=r.f;RT=r.t}}catch(e){}
+function setRange(f,t){if(f>t)[f,t]=[t,f];RF=f;RT=t;try{localStorage.setItem('wxRange',JSON.stringify({f,t}))}catch(e){}if(D)renderRange(model())}
 
 function render(){
   const m=model();const {today,yday,tday,d30,days30,day}=m;
@@ -242,12 +275,10 @@ function render(){
   $('footStamp').textContent='ข้อมูลระหว่างวัน ณ '+m.now.replace('T',' ')+' · ข้อมูลรายวันดึงเมื่อ '+D.pulled;
   $('livebadge').innerHTML=live?'<span class="live-pill"><i></i>กำลังไลฟ์</span> <span style="color:#dbe6ff;font-size:14px">'+esc(live.ti)+' · เริ่ม '+hm(live.st)+' · ทีม '+esc(live.team)+'</span>':'<span class="off-pill">ตอนนี้ไม่มีไลฟ์</span>';
   $('todayBig').textContent=tday.n?N(tday.g)+' ฿':'ยังไม่มียอด';
-  const exp=avg; const tp=tday.g/(exp||1)-1;
   $('todaySub').innerHTML=tday.n?'ทำได้ '+P(tday.g/(avg||1))+' ของยอดเฉลี่ยทั้งวัน ('+M(avg)+' ฿) · ยังไม่จบวัน':'ยังไม่มีรอบไลฟ์ของวันนี้ในข้อมูลล่าสุด';
   $('todayKv').innerHTML=[['ออเดอร์',N(tday.o)],['ผู้ชม',N(tday.v)],['ชั่วโมงไลฟ์',tday.h?tday.h.toFixed(1):'—'],['ยอด/ชั่วโมง',tday.h?M(tday.g/tday.h):'—']].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
   const tl=m.allSes.filter(s=>s.date>=yday).sort((a,b)=>(b.date+String(b.st).padStart(5,'0'))>(a.date+String(a.st).padStart(5,'0'))?1:-1);
   $('todayList').innerHTML=tl.length?tl.map(s=>'<li><span class="t">'+(s.date===today?'วันนี้':'เมื่อวาน')+' '+hm(s.st)+'–'+hm(s.st+s.hrs)+'</span><span class="n">'+(s.on?'<span class="live-pill" style="font-size:11px;padding:0 7px">LIVE</span> ':'')+esc(s.ti)+' · '+esc(s.team)+'</span><span class="g">'+M(s.g)+'</span></li>').join(''):'<li><span class="n">ยังไม่มีรอบไลฟ์</span></li>';
-  // KPIs
   const yd=day[yday];const ym=today.slice(0,7);const dim=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7),0)).getUTCDate();
   let mtd=0,mh=0;Object.keys(day).forEach(k=>{if(k.startsWith(ym)){mtd+=day[k].g;mh+=day[k].h}});
   const el=+today.slice(8,10)-1+Math.min(1,m.nowH/24);const proj=el>0?mtd/el*dim:null;
@@ -258,11 +289,11 @@ function render(){
     ['ชั่วโมงไลฟ์ต่อวัน (30 วัน)',(d30.h/days30).toFixed(1)+' ชม.','แผนปี 2027 เฉลี่ย '+(PLAN.tot.hrs/365).toFixed(1)+' ชม./วัน']];
   $('kpis').innerHTML=k.map(([a,b,c])=>'<div class="kpi"><div class="lab">'+a+'</div><div class="v">'+b+'</div><div class="s">'+c+'</div></div>').join('');
   $('headline').textContent=live?'กำลังไลฟ์อยู่ · วันนี้ทำได้ '+M(tday.g)+' บาท':tday.n?'วันนี้ไลฟ์ได้ '+M(tday.g)+' บาท จาก '+tday.n+' รอบ':'ยอดไลฟ์ Shopee ของ Warrix';
-  renderAlerts(m,{avg,gph30,proj,pmv,mtd});renderTrend(m,avg);renderTeams(m);renderTiming();renderProducts();renderMonths(m);renderPlan(m,{gph30,proj,mh,dim,el});
+  renderAlerts(m,{avg,gph30,proj,pmv,mtd});renderRange(m);renderProducts();renderMonths(m);renderPlan(m,{gph30,proj,mh,dim,el});
 }
 
 function renderAlerts(m,x){
-  const A=[];const w=D.win.d30;
+  const A=[];const w=aggSes(m.allSes.filter(s=>s.date>=add(m.today,-30)&&s.date<m.today));
   const r=x.gph30/GPH;A.push([r>=1?'g':r>=.8?'a':'r','ยอดต่อชั่วโมง '+M(x.gph30)+' ฿ = '+P(r)+' ของมาตรฐาน 2027',r>=1?'ทำได้ตามมาตรฐานแล้ว รักษารูปแบบรอบที่ได้ผล':'ต้องเพิ่มอีก '+M(GPH-x.gph30)+' ฿/ชม. ถึงจะได้ตามเป้า','ดูรอบที่ยอดต่อชั่วโมงสูงสุดด้านล่าง แล้วใช้สินค้า/โปร/ช่วงเวลาเดียวกันซ้ำ']);
   const hpd=m.d30.h/m.days30,ph=PLAN.tot.hrs/365;A.push([hpd>=ph?'g':hpd>=ph*.75?'a':'r','ไลฟ์เฉลี่ย '+hpd.toFixed(1)+' ชม./วัน จากแผน '+ph.toFixed(1)+' ชม.',hpd>=ph?'ชั่วโมงพอแล้ว':'ปี 2027 ต้องไลฟ์เพิ่ม ~'+(ph-hpd).toFixed(1)+' ชม./วัน (หรือเพิ่มยอดต่อชั่วโมงแทน)','เติมรอบในช่วงเวลาที่ยอดต่อชั่วโมงสูงแต่ยังไลฟ์น้อย']);
   const B=Object.entries(w.band).filter(([,v])=>v[0]>=3).map(([k,v])=>({b:+k,h:v[0],gph:v[1]/v[0]}));
@@ -274,41 +305,61 @@ function renderAlerts(m,x){
   $('alertList').innerHTML=A.map(a=>'<div class="al '+a[0]+'"><b>'+esc(a[1])+'</b><div class="d">'+esc(a[2])+'</div><div class="do">→ '+esc(a[3])+'</div></div>').join('');
 }
 
-function renderTrend(m,avg){
-  const days=[];for(let i=59;i>=0;i--)days.push(add(m.today,-i));
+function presetRange(p,m){const T=m.today,ms=T.slice(0,8)+'01';
+  if(p==='today')return[T,T];if(p==='mtd')return[ms,T];if(p==='prev'){const e=add(ms,-1);return[e.slice(0,8)+'01',e]}
+  if(p==='ytd')return[T.slice(0,4)+'-01-01',T];if(p==='all')return[m.first,T];return[add(T,-(+p-1)),T]}
+function renderRange(m){
+  if(!RF||!RT||RT>m.today||RF<m.first){[RF,RT]=presetRange('30',m)}
+  let f=RF<m.first?m.first:RF,t=RT>m.today?m.today:RT;
+  const fi=$('rf'),ti=$('rt');[fi,ti].forEach(i=>{i.min=m.first;i.max=m.today});if(document.activeElement!==fi)fi.value=f;if(document.activeElement!==ti)ti.value=t;
+  document.querySelectorAll('#presets button').forEach(b=>{const [a,z]=presetRange(b.dataset.p,m);b.setAttribute('aria-pressed',(a<m.first?m.first:a)===f&&z===t?'true':'false')});
+  const days=[];for(let d=f;d<=t;d=add(d,1))days.push(d);const n=days.length;
+  const sumDays=(ds)=>ds.reduce((a,d)=>{const x=m.day[d];if(x){a.n+=x.n;a.h+=x.h;a.g+=x.g;a.o+=x.o;a.v+=x.v;a.live++}return a},{n:0,h:0,g:0,o:0,v:0,live:0});
+  const cur=sumDays(days);const pd=[];for(let i=n;i>=1;i--)pd.push(add(f,-i));let prev=pd[0]>=m.first?sumDays(pd):null;if(prev&&prev.live<Math.min(cur.live,n)*0.6)prev=null;
+  const ch=(a,b)=>prev&&b?a/b-1:null;
+  const gph=cur.h?cur.g/cur.h:null,pg=prev&&prev.h?prev.g/prev.h:null;
+  $('trendTitle').textContent=f===t?'ยอดไลฟ์ '+dLabel(f)+' '+f.slice(0,4):'ยอดไลฟ์ '+dLabel(f)+' '+f.slice(0,4)+' – '+dLabel(t)+' '+t.slice(0,4);
+  const best=days.reduce((a,d)=>m.day[d]&&(!a||m.day[d].g>m.day[a].g)?d:a,null);
+  $('rLede').innerHTML=n+' วัน (ไลฟ์ '+cur.live+' วัน, '+cur.n+' รอบ) ยอดรวม <b>'+N(cur.g)+' ฿</b>'+(prev?' · <span class="'+cls(ch(cur.g,prev.g))+'">'+S(ch(cur.g,prev.g))+'</span> เทียบ '+n+' วันก่อนหน้า ('+M(prev.g)+')':'')+(best?' · วันที่ดีที่สุด '+dLabel(best)+' ('+M(m.day[best].g)+')':'')+(t===m.today?' · วันนี้ยังไม่จบวัน':'');
+  const k=[['ยอดขาย',M(cur.g),prev?'<span class="'+cls(ch(cur.g,prev.g))+'">'+S(ch(cur.g,prev.g))+'</span> จากช่วงก่อน':''],['เฉลี่ยต่อวัน',M(cur.g/n),'ไลฟ์ '+cur.live+' จาก '+n+' วัน'],['ชั่วโมงไลฟ์',N(cur.h),(cur.h/n).toFixed(1)+' ชม./วัน'],['ยอด/ชั่วโมง',M(gph),'<span class="'+(gph>=GPH?'up':'down')+'">'+P(gph/GPH)+'</span> ของ 24.7K'+(pg?' · ก่อน '+M(pg):'')],['ออเดอร์',N(cur.o),prev?'<span class="'+cls(ch(cur.o,prev.o))+'">'+S(ch(cur.o,prev.o))+'</span> · ยอด/ออเดอร์ '+N(cur.g/cur.o):'ยอด/ออเดอร์ '+N(cur.g/cur.o)],['อัตราซื้อ',P(cur.o/cur.v,2),'ผู้ชมรวม '+M(cur.v)]];
+  $('rKpis').innerHTML=k.map(([a,b,c])=>'<div><span class="lab">'+a+'</span><b>'+b+'</b><small>'+c+'</small></div>').join('');
   const rows=days.map(d=>({d,g:m.day[d]?m.day[d].g:0,t:dtype(d),today:d===m.today}));
-  const ma=rows.map((r,i)=>{const s=rows.slice(Math.max(0,i-6),i+1).filter(x=>!x.today);return s.length?s.reduce((a,b)=>a+b.g,0)/s.length:null});
-  const best=rows.reduce((a,b)=>b.g>a.g?b:a,rows[0]);
-  $('trendLede').textContent='เฉลี่ย 30 วัน '+M(avg)+' ฿/วัน · วันที่ดีที่สุดใน 60 วัน '+dLabel(best.d)+' ('+M(best.g)+' ฿) · วันแคมเปญทำยอดได้หลายเท่าของวันปกติ';
+  const ma=rows.map((r,i)=>{const s=rows.slice(Math.max(0,i-6),i+1).filter(x=>!x.today);return s.length>=3?s.reduce((a,b)=>a+b.g,0)/s.length:null});
   const el=$('dayChart');
   const draw=()=>{const W=el.clientWidth,H=el.clientHeight,ml=46,mb=26,mt=10,mr=8;const top=Math.max(...rows.map(r=>r.g))*1.08||1;const bw=(W-ml-mr)/rows.length;const y=(v)=>mt+(H-mt-mb)*(1-v/top);
     let s='';for(let i=0;i<=4;i++){const v=top*i/4,yy=y(v);s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(yy+4)+'" text-anchor="end">'+M(v)+'</text>'}
-    rows.forEach((r,i)=>{const x=ml+i*bw+bw*.12,h=H-mb-y(r.g);s+='<rect x="'+x+'" y="'+y(r.g)+'" width="'+Math.max(1,bw*.76)+'" height="'+Math.max(0,h)+'" rx="2" fill="'+(r.today?'var(--bar2)':r.t==='AWO'?'var(--bar)':'#e5262e')+'"><title>'+dLabel(r.d)+' · '+DTN[r.t]+' · '+N(r.g)+' บาท</title></rect>'});
-    let p='';ma.forEach((v,i)=>{if(v==null)return;p+=(p?'L':'M')+(ml+i*bw+bw/2).toFixed(1)+' '+y(v).toFixed(1)});s+='<path d="'+p+'" fill="none" stroke="var(--ink)" stroke-width="2"/>';
-    const every=W<520?15:7;rows.forEach((r,i)=>{if((59-i)%every===0)s+='<text x="'+(ml+i*bw+bw/2)+'" y="'+(H-8)+'" text-anchor="middle">'+dLabel(r.d)+'</text>'});
+    rows.forEach((r,i)=>{const x=ml+i*bw+bw*.12,h=H-mb-y(r.g);s+='<rect x="'+x+'" y="'+y(r.g)+'" width="'+Math.max(1,bw*.76)+'" height="'+Math.max(0,h)+'" rx="'+(bw>6?2:0)+'" fill="'+(r.today?'var(--bar2)':r.t==='AWO'?'var(--bar)':'#e5262e')+'"><title>'+dLabel(r.d)+' · '+DTN[r.t]+' · '+N(r.g)+' บาท</title></rect>'});
+    let p='';ma.forEach((v,i)=>{if(v==null)return;p+=(p?'L':'M')+(ml+i*bw+bw/2).toFixed(1)+' '+y(v).toFixed(1)});if(rows.length>7)s+='<path d="'+p+'" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+    const maxL=Math.max(2,Math.floor((W-ml-mr)/70)),every=Math.max(1,Math.ceil(rows.length/maxL));rows.forEach((r,i)=>{if((rows.length-1-i)%every===0)s+='<text x="'+(ml+i*bw+bw/2)+'" y="'+(H-8)+'" text-anchor="middle">'+dLabel(r.d)+'</text>'});
     el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+s+'</svg>'};
-  draw();new ResizeObserver(draw).observe(el);
+  draw();if(!el._ro){el._ro=new ResizeObserver(()=>el._draw&&el._draw());el._ro.observe(el)}el._draw=draw;
+  const sl=m.allSes.filter(s=>s.date>=f&&s.date<=t);const partial=f<m.sesFirst;
+  $('rNote').textContent=partial?'หมายเหตุ: ข้อมูลรายรอบ (ทีม รอบไลฟ์ ช่วงเวลา) มีตั้งแต่ '+dLabel(m.sesFirst)+' '+m.sesFirst.slice(0,4)+' ส่วนนั้นจึงนับเฉพาะวันที่มีข้อมูล · ยอดรายวันมีย้อนหลัง 1 ปี':'ยอดรายวันมีย้อนหลัง 1 ปี · ข้อมูลรายรอบมีย้อนหลัง 90 วัน';
+  const rangeTxt=dLabel(f)+(f===t?'':' – '+dLabel(t));
+  $('teamNote').textContent='ช่วง '+rangeTxt+' · '+sl.length+' รอบ'+(partial?' (เฉพาะรอบตั้งแต่ '+dLabel(m.sesFirst)+')':'');
+  $('timingRange').textContent='ยอดต่อชั่วโมงของแต่ละช่วง 2 ชั่วโมง ('+rangeTxt+')';
+  renderTeams(sl);renderTiming(sl);
 }
 
-function renderTeams(m){
-  const t=D.win[win].team;const tot=['A','MC'].filter(k=>t[k]);
+function renderTeams(list){
+  const t=aggSes(list).team;const tot=['A','MC'].filter(k=>t[k]);
   const row=(k,x)=>'<tr><td class="l">ทีม '+k+'</td><td>'+N(x[0])+'</td><td>'+N(x[1])+'</td><td>'+M(x[2])+'</td><td><b>'+M(x[2]/x[1])+'</b></td><td>'+N(x[3])+'</td><td>'+P(x[3]/x[4],2)+'</td><td>'+M(x[2]/x[0])+'</td></tr>';
-  $('teamTable').innerHTML='<thead><tr><th class="l">ทีม</th><th>รอบ</th><th>ชั่วโมง</th><th>ยอดขาย</th><th>ยอด/ชม.</th><th>ออเดอร์</th><th>อัตราซื้อ</th><th>ยอด/รอบ</th></tr></thead><tbody>'+tot.map(k=>row(k,t[k])).join('')+'</tbody>';
-  const S1=m.ses.filter(s=>s.hrs>=1).map(s=>({...s,gph:s.g/s.hrs}));
-  const tb=(arr)=>'<thead><tr><th class="l">วัน เวลา</th><th class="l">รอบ</th><th>ยอด/ชม.</th><th>ยอด</th><th>อัตราซื้อ</th></tr></thead><tbody>'+arr.map(s=>'<tr><td class="l">'+dLabel(s.date)+' '+hm(s.st)+'</td><td class="l w">'+esc(s.ti)+' · '+esc(s.team)+'</td><td><b>'+M(s.gph)+'</b></td><td>'+M(s.g)+'</td><td>'+P(s.o/s.v,1)+'</td></tr>').join('')+'</tbody>';
+  $('teamTable').innerHTML='<thead><tr><th class="l">ทีม</th><th>รอบ</th><th>ชั่วโมง</th><th>ยอดขาย</th><th>ยอด/ชม.</th><th>ออเดอร์</th><th>อัตราซื้อ</th><th>ยอด/รอบ</th></tr></thead><tbody>'+(tot.length?tot.map(k=>row(k,t[k])).join(''):'<tr><td class="l" colspan="8">ไม่มีรอบไลฟ์ในช่วงนี้</td></tr>')+'</tbody>';
+  const S1=list.filter(s=>s.hrs>=1).map(s=>({...s,gph:s.g/s.hrs}));
+  const tb=(arr)=>'<thead><tr><th class="l">วัน เวลา</th><th class="l">รอบ</th><th>ยอด/ชม.</th><th>ยอด</th><th>อัตราซื้อ</th></tr></thead><tbody>'+(arr.length?arr.map(s=>'<tr><td class="l">'+dLabel(s.date)+' '+hm(s.st)+'</td><td class="l w">'+esc(s.ti)+' · '+esc(s.team)+'</td><td><b>'+M(s.gph)+'</b></td><td>'+M(s.g)+'</td><td>'+P(s.o/s.v,1)+'</td></tr>').join(''):'<tr><td class="l" colspan="5">ไม่มีรอบที่ยาว 1 ชม.ขึ้นไป</td></tr>')+'</tbody>';
   $('topSes').innerHTML=tb([...S1].sort((a,b)=>b.gph-a.gph).slice(0,8));
   $('lowSes').innerHTML=tb([...S1].sort((a,b)=>a.gph-b.gph).slice(0,6));
 }
 
-function bars(id,items,fmt){const mx=Math.max(...items.map(i=>i.v))||1;const bi=items.reduce((a,b,i)=>b.v>items[a].v?i:a,0);
+function bars(id,items,fmt){if(!items.length){$(id).innerHTML='<p class="note">ไม่มีข้อมูลในช่วงนี้</p>';return}const mx=Math.max(...items.map(i=>i.v))||1;const bi=items.reduce((a,b,i)=>b.v>items[a].v?i:a,0);
   $(id).innerHTML=items.map((i,k)=>'<div class="row"><span>'+esc(i.l)+'</span><span class="tr" title="'+esc(fmt(i.v))+'"><span class="'+(k===bi?'best':'')+'" style="width:'+(i.v/mx*100).toFixed(1)+'%"></span></span><span class="val">'+fmt(i.v)+'<br><small style="color:var(--mut)">'+esc(i.s)+'</small></span></div>').join('')}
-function renderTiming(){
-  const w=D.win.d30;
-  const B=Object.entries(w.band).filter(([,v])=>v[0]>=1).map(([k,v])=>({l:hm(+k)+'–'+hm(+k+2),v:v[1]/v[0],s:v[0].toFixed(0)+' ชม.'})).sort((a,b)=>a.l<b.l?-1:1);
+function renderTiming(list){
+  const w=aggSes(list);
+  const B=Object.entries(w.band).filter(([,v])=>v[0]>=0.5).map(([k,v])=>({k:+k,l:hm(+k)+'–'+hm(+k+2),v:v[1]/v[0],s:v[0].toFixed(0)+' ชม.'})).sort((a,b)=>a.k-b.k);
   bars('bandRows',B,(v)=>M(v));
-  bars('wdRows',[0,1,2,3,4,5,6].filter(i=>w.wd[i]).map(i=>({l:WD[i],v:w.wd[i][2]/w.wd[i][1],s:w.wd[i][1].toFixed(0)+' ชม.'})),(v)=>M(v));
-  const best=[...B].sort((a,b)=>b.v-a.v)[0];if(best)$('timingTitle').textContent='ไลฟ์ช่วง '+best.l+' ได้ยอดต่อชั่วโมงดีที่สุด';
-  $('dtTable').innerHTML='<thead><tr><th class="l">ประเภทวัน</th><th>รอบ</th><th>ชม.</th><th>ยอด/ชม.</th><th>อัตราซื้อ</th></tr></thead><tbody>'+['DDAY','MIDMONTH','PAYDAY','AWO'].filter(k=>w.dt[k]).map(k=>{const x=w.dt[k];return'<tr><td class="l">'+DTN[k]+'</td><td>'+x[0]+'</td><td>'+N(x[1])+'</td><td><b>'+M(x[2]/x[1])+'</b></td><td>'+P(x[3]/x[4],2)+'</td></tr>'}).join('')+'</tbody>';
+  bars('wdRows',[0,1,2,3,4,5,6].filter(i=>w.wd[i]&&w.wd[i][1]>0).map(i=>({l:WD[i],v:w.wd[i][2]/w.wd[i][1],s:w.wd[i][1].toFixed(0)+' ชม.'})),(v)=>M(v));
+  const best=[...B].sort((a,b)=>b.v-a.v)[0];$('timingTitle').textContent=best?'ไลฟ์ช่วง '+best.l+' ได้ยอดต่อชั่วโมงดีที่สุด':'ไลฟ์ช่วงไหนได้ยอดต่อชั่วโมงดีที่สุด';
+  $('dtTable').innerHTML='<thead><tr><th class="l">ประเภทวัน</th><th>รอบ</th><th>ชม.</th><th>ยอด/ชม.</th><th>อัตราซื้อ</th></tr></thead><tbody>'+['DDAY','MIDMONTH','PAYDAY','AWO'].filter(k=>w.dt[k]&&w.dt[k][1]>0).map(k=>{const x=w.dt[k];return'<tr><td class="l">'+DTN[k]+'</td><td>'+x[0]+'</td><td>'+N(x[1])+'</td><td><b>'+M(x[2]/x[1])+'</b></td><td>'+P(x[3]/x[4],2)+'</td></tr>'}).join('')+'</tbody>';
 }
 
 function prodSets(){
@@ -352,7 +403,8 @@ function renderPlan(m,x){
   $('planDt').innerHTML='<thead><tr><th class="l">ประเภทวัน</th><th>วัน/ปี</th><th>Slot/วัน</th><th>เป้า ฿/ชม.</th></tr></thead><tbody>'+PLAN.dt.map(t=>'<tr><td class="l">'+esc(t[0])+'</td><td>'+N(t[1])+'</td><td>'+(+t[2]).toFixed(1)+'</td><td>'+M(t[3])+'</td></tr>').join('')+'</tbody>';
 }
 
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{win=b.dataset.w;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));if(D)renderTeams(model())}));
+document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('click',()=>{if(!D)return;const [f,t]=presetRange(b.dataset.p,model());setRange(f,t)}));
+['rf','rt'].forEach(id=>{const i=$(id);i.addEventListener('change',()=>{const a=$('rf'),z=$('rt');if(a.value&&z.value&&a.validity.valid&&z.validity.valid)setRange(a.value,z.value)});i.addEventListener('blur',()=>{if(D)renderRange(model())})});
 load();
 setInterval(()=>{if(document.visibilityState==='visible')load()},10*60*1000);
 }
