@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warrix Live · Shopee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a live-commerce control board for the whole team — plain, fast, honest numbers.
+   IDEA: the studio's run sheet: what's on air now, how today is going, what to do next.
+   PICTURE: the "now" band — live status + today's number large on Warrix blue, then the 60-day bar strip.
+   COLOUR and TYPE: Warrix blue field, white paper below, red only for trouble, green for on-track; IBM Plex Sans Thai.
+   LAYOUT: blue band (now/today) → alerts → trend → teams & sessions → timing → products → months → 2027 plan. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#121826,#e9eef7);--mut:light-dark(#5b6576,#9aa6ba);
+--line:light-dark(#e4e8ef,#243044);--soft:light-dark(#f4f6fa,#151f30);
+--blue:#0b3ea8;--blue2:light-dark(#0b3ea8,#5d8dff);--sky:#cfe0ff;--red:light-dark(#d92b2b,#ff6b6b);--amber:light-dark(#b26a00,#ffb547);--green:light-dark(#137a3e,#4fd286);
+--bar:light-dark(#0b3ea8,#5d8dff);--bar2:light-dark(#a9bfe9,#2d4a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:var(--blue2)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+nav.top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:10px max(5vw,16px);display:flex;gap:16px;align-items:center}
+nav.top b{font-weight:700;letter-spacing:.2px;white-space:nowrap}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav.top .links a{color:#dbe6ff;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;white-space:nowrap;flex:none}
+nav.top .links a:hover,nav.top .links a:focus-visible{background:rgba(255,255,255,.14);color:#fff;outline:none}
+.hero{background:var(--blue);color:#fff;padding-top:8px}
+.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.hero .sub{color:#c9d8ff;margin:0;max-width:70ch}
+.stamp{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:#dbe6ff;margin-top:14px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#7fe3a7;display:inline-block}
+.onair{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px 20px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;background:#e5262e;color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.live-pill i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.off-pill{display:inline-flex;font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#e3ebff}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live-pill i{animation:none}}
+.big{font-size:clamp(40px,7vw,72px);font-weight:700;line-height:1;margin:10px 0 6px;white-space:nowrap}
+.panel .lab{color:#c9d8ff;font-size:14px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px 18px;margin-top:12px}
+.kv div{font-size:13px;color:#c9d8ff}.kv b{display:block;color:#fff;font-size:20px;font-weight:600}
+.today-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.today-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:8px}
+.today-list .t{color:#c9d8ff;white-space:nowrap}.today-list .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.today-list .g{font-weight:600;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.kpi{background:#fff;color:#121826;border-radius:14px;padding:16px 18px}
+:root[data-theme=dark] .kpi{background:#132443;color:#e9eef7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kpi{background:#132443;color:#e9eef7}}
+.kpi .lab{font-size:14px;color:var(--mut)}
+.kpi .v{font-size:clamp(26px,3.2vw,34px);font-weight:700;line-height:1.15;margin:4px 0;white-space:nowrap}
+.kpi .s{font-size:13px;color:var(--mut)}
+.up{color:var(--green)}.down{color:var(--red)}.warn{color:var(--amber)}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.12;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--mut);margin:0 0 18px;max-width:72ch}
+section.band+section.band{border-top:1px solid var(--line)}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.al{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px;border-left:5px solid var(--line)}
+.al.r{border-left-color:var(--red)}.al.a{border-left-color:var(--amber)}.al.g{border-left-color:var(--green)}
+.al b{font-size:16px}.al .d{color:var(--mut);font-size:14px}.al .do{font-size:14px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{fill:var(--mut);font-size:12px;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:3px;vertical-align:3px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.card h3{margin:0 0 10px;font-size:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;color:var(--mut);text-align:right;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th.l,td.l{text-align:left}td.w{white-space:normal;min-width:180px}
+tr.hi td{background:var(--soft);font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.row .tr{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.row .tr span{display:block;height:100%;background:var(--bar);border-radius:6px}
+.row .tr span.best{background:#e5262e}
+.row .val{text-align:right;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--blue2);outline-offset:-2px}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pl ol{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:14px}
+.pl li span{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);max-width:80ch}
+footer{background:var(--soft);font-size:14px;color:var(--mut)}
+footer p{max-width:80ch;margin:6px 0}
+.loading{padding:40px max(5vw,16px);color:var(--mut)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.onair,.grid2,.pl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.row{grid-template-columns:84px minmax(0,1fr) 72px}nav.top b{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="หัวข้อ"><b>Warrix Live</b><div class="links">
+<a href="#now">ตอนนี้</a><a href="#alerts">สัญญาณเตือน</a><a href="#trend">แนวโน้ม</a><a href="#teams">ทีม &amp; รอบไลฟ์</a><a href="#timing">ช่วงเวลา</a><a href="#products">สินค้า</a><a href="#months">รายเดือน</a><a href="#plan">เป้า 2027</a></div></nav>
+
+<header class="hero band" id="now">
+<div class="wrap">
+<h1 id="headline">ยอดไลฟ์ Shopee ของ Warrix</h1>
+<p class="sub">ร้าน warrix.official · ตัวเลขจาก Shopee Seller Center (ยอดที่ยืนยันแล้ว) อัปเดตทุกชั่วโมง 09:00–23:00</p>
+<div class="stamp"><span class="dot" aria-hidden="true"></span><span id="stamp">กำลังโหลดข้อมูล…</span></div>
+<div class="onair">
+<div class="panel" aria-live="polite">
+<div id="livebadge"></div>
+<div class="lab" style="margin-top:12px">ยอดไลฟ์วันนี้</div>
+<div class="big" id="todayBig">—</div>
+<div class="lab" id="todaySub">—</div>
+<div class="kv" id="todayKv"></div>
+</div>
+<div class="panel"><div class="lab">รอบไลฟ์วันนี้และเมื่อวาน</div><ul class="today-list" id="todayList"></ul></div>
+</div>
+<div class="kpis" id="kpis"></div>
+</div>
+</header>
+
+<section class="band" id="alerts"><div class="wrap">
+<h2>สิ่งที่ต้องดูวันนี้</h2>
+<p class="lede">คำนวณอัตโนมัติจาก 30 วันล่าสุด เทียบมาตรฐานเป้าปี 2027 (ยอด ~24,700 บาท/ชั่วโมง) · แดง = ต้องแก้ เหลือง = เฝ้าดู เขียว = ดีอยู่แล้ว</p>
+<div class="alerts" id="alertList"></div>
+</div></section>
+
+<section class="band" id="trend"><div class="wrap">
+<h2 id="trendTitle">ยอดไลฟ์รายวัน 60 วัน</h2>
+<p class="lede" id="trendLede"></p>
+<div class="legend"><span><i style="background:var(--bar)"></i>ยอดรายวัน</span><span><i style="background:#e5262e"></i>วันแคมเปญ (วันเลขเบิ้ล/15/25–5)</span><span><i class="ln" style="background:var(--ink)"></i>เฉลี่ย 7 วัน</span><span><i style="background:var(--bar2)"></i>วันนี้ (ยังไม่จบวัน)</span></div>
+<div class="fig" id="dayChart" role="img" aria-label="กราฟยอดไลฟ์รายวัน 60 วันล่าสุด"></div>
+</div></section>
+
+<section class="band" id="teams"><div class="wrap">
+<h2>ทีมไหน รอบไหน ทำยอดต่อชั่วโมงได้ดี</h2>
+<p class="lede">ทีม A = รอบที่ชื่อไลฟ์มี (A) · ทีม MC = รอบอื่นทั้งหมด · ใช้เพื่อหาสิ่งที่ได้ผลและนำไปใช้ซ้ำ ไม่ใช่เพื่อจับผิดคน</p>
+<div class="seg" role="group" aria-label="ช่วงข้อมูล"><button type="button" data-w="d30" aria-pressed="true">30 วัน</button><button type="button" data-w="d90" aria-pressed="false">90 วัน</button></div>
+<div class="scroll"><table class="stack" id="teamTable"></table></div>
+<div class="grid2" style="margin-top:24px">
+<div class="card"><h3>รอบที่ยอดต่อชั่วโมงสูงสุด (30 วัน)</h3><div class="scroll"><table class="stack" id="topSes"></table></div></div>
+<div class="card"><h3>รอบที่ควรปรับ (ยอดต่อชั่วโมงต่ำสุด, 1 ชม.ขึ้นไป)</h3><div class="scroll"><table class="stack" id="lowSes"></table></div></div>
+</div>
+</div></section>
+
+<section class="band" id="timing"><div class="wrap">
+<h2 id="timingTitle">ไลฟ์ช่วงไหนได้ยอดต่อชั่วโมงดีที่สุด</h2>
+<p class="lede">ยอดต่อชั่วโมงของแต่ละช่วง 2 ชั่วโมง (30 วันล่าสุด) · ตัวเลขด้านขวาคือชั่วโมงที่ไลฟ์จริงในช่วงนั้น · แถบแดง = ช่วงที่ดีที่สุด</p>
+<div class="grid2">
+<div><h3 style="margin:0 0 10px;font-size:18px">ตามช่วงเวลา</h3><div class="rows" id="bandRows"></div></div>
+<div><h3 style="margin:0 0 10px;font-size:18px">ตามวันในสัปดาห์</h3><div class="rows" id="wdRows"></div>
+<h3 style="margin:22px 0 10px;font-size:18px">ตามประเภทวัน</h3><div class="scroll"><table id="dtTable"></table></div></div>
+</div>
+</div></section>
+
+<section class="band" id="products"><div class="wrap">
+<h2>สินค้าในไลฟ์: ขายดี ควรดันเพิ่ม และต้องแก้</h2>
+<p class="lede" id="prodLede"></p>
+<div class="pl" id="prodLists"></div>
+<div class="scroll" style="margin-top:24px"><table class="stack" id="prodTable"></table></div>
+<p class="note">ควรดันเพิ่ม = คนกดแล้วซื้อสูง (ออเดอร์ ÷ คลิก สูงกว่าค่ากลาง) แต่ยังมีคนเห็นน้อย → ให้เวลาโชว์ในไลฟ์มากขึ้น · ต้องแก้ = คนกดเยอะแต่ซื้อน้อย → เช็คราคา โปร ไซซ์ หรือสต็อก</p>
+</div></section>
+
+<section class="band" id="months"><div class="wrap">
+<h2>ยอดไลฟ์รายเดือน</h2>
+<p class="lede" id="monLede"></p>
+<div class="fig" id="monChart" style="min-height:280px" role="img" aria-label="กราฟยอดไลฟ์รายเดือน"></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>เป้าไลฟ์ปี 2027 และระยะห่างจากตอนนี้</h2>
+<p class="lede" id="planLede"></p>
+<div class="grid2">
+<div class="scroll"><table id="planTable"></table></div>
+<div><div class="scroll"><table id="planTeams"></table></div><div class="scroll" style="margin-top:18px"><table id="planDt"></table></div></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>แหล่งข้อมูล</b>: Shopee Seller Center › Live (ร้าน warrix.official) ดึงอัตโนมัติทุกชั่วโมงผ่านเครื่องของผู้ดูแล · ยอด = ยอดขายที่ยืนยันแล้วจากไลฟ์ (Confirmed sales) · ข้อมูลวันนี้เป็นตัวเลขระหว่างวัน จะนิ่งเมื่อจบวัน</p>
+<p>ยอดต่อชั่วโมง = ยอดขาย ÷ ชั่วโมงไลฟ์ · อัตราซื้อ = ออเดอร์ ÷ ผู้ชม · เป้าปี 2027 มาจาก Warrix Live Plan 2027 (ยอด GMV ไลฟ์ 174M, 7,038 ชม., ~24,700 บาท/ชม.) ซึ่งนับยอดก่อนหักยกเลิก จึงอาจสูงกว่ายอดยืนยันเล็กน้อย</p>
+<p id="footStamp"></p>
+</div></footer>
+
+<div class="loading" id="loading">กำลังโหลดข้อมูล…</div>
+
+<script>
+{
+const PLAN={"gmv":[6782996,12654606,14672262,12291265,12950626,18488674,16869078,16351163,16322865,15328389,18610205,12677112],"hrs":[276,513,594,498,525,747,681,660,660,618,753,513],"slots":[92,171,198,166,175,249,227,220,220,206,251,171],"tot":{"gmv":173999241,"hrs":7038,"slots":2346,"gph":24723},"teams":[["MC Warrix (ทีมภายใน)",1173,27690],["Own Live (จ้างใหม่แทน Agency)",938,21319],["Free / MC รับเชิญ",235,24348]],"dt":[["PAYDAY (25–5)",66,3,23868],["วันเลขเบิ้ล",36,5,39332],["กลางเดือน (15)",12,5,40360],["Super Brand Day",2,8,33362],["Share BOTD",9,5,34802],["JBP (HP banner)",4,3,22757],["วันปกติ",236,7.7,22663]]};
+const GPH=24700;
+const TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const WD=['จันทร์','อังคาร','พุธ','พฤหัสฯ','ศุกร์','เสาร์','อาทิตย์'];
+const DTN={DDAY:'วันเลขเบิ้ล',MIDMONTH:'กลางเดือน (15)',PAYDAY:'PAYDAY (25–5)',AWO:'วันปกติ'};
+const $=(id)=>document.getElementById(id);
+const esc=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=(v)=>v==null||!isFinite(v)?'—':Math.round(v).toLocaleString('en-US');
+const M=(v)=>v==null||!isFinite(v)?'—':Math.abs(v)>=1e6?(v/1e6).toFixed(2)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(Math.abs(v)>=1e5?0:1)+'K':String(Math.round(v));
+const P=(v,d=0)=>v==null||!isFinite(v)?'—':(v*100).toFixed(d)+'%';
+const S=(v)=>v==null||!isFinite(v)?'':(v>=0?'+':'−')+Math.abs(v*100).toFixed(0)+'%';
+const cls=(v)=>v==null?'':v>=0?'up':'down';
+const add=(d,k)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+k);return x.toISOString().slice(0,10)};
+const dtype=(s)=>{const d=+s.slice(8,10),m=+s.slice(5,7);return d===m?'DDAY':d===15?'MIDMONTH':d>=25||d<=5?'PAYDAY':'AWO'};
+const dLabel=(d)=>+d.slice(8,10)+' '+TH[+d.slice(5,7)-1];
+const hm=(h)=>{h=((h%24)+24)%24;const H=Math.floor(h),m=Math.round((h-H)*60);return String(H).padStart(2,'0')+':'+String(m===60?59:m).padStart(2,'0')};
+let D=null,L=null,win='d30';
+
+async function load(){
+  try{
+    const [d,l]=await Promise.all([fetch('daily.json',{cache:'no-store'}).then(r=>r.json()),fetch('live.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({at:'',s:[]}))]);
+    D=d;L=l;render();$('loading').hidden=true;
+  }catch(e){$('loading').textContent='โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง';$('stamp').textContent='โหลดข้อมูลไม่สำเร็จ';}
+}
+
+function model(){
+  const now=L.at?L.at.replace(' ','T'):D.pulled+'T09:00';
+  const today=now.slice(0,10),yday=add(today,-1);
+  const nowH=+now.slice(11,13)+ +now.slice(14,16)/60;
+  const ls=(L.s||[]).map(r=>{const st=+r[0].slice(11,13)+ +r[0].slice(14,16)/60;let mins=r[2];if(r[1]===1){const el=(r[0].slice(0,10)===today?nowH-st:24-st+nowH)*60;mins=Math.max(mins,el)}return{date:r[0].slice(0,10),st,hrs:mins/60,on:r[1]===1,team:r[3],g:r[4],o:r[5],v:r[6],c:r[7],a:r[8],ti:r[9]}});
+  const ses=D.ses.map(r=>({date:r[0],st:r[1],hrs:r[2],team:r[3],g:r[4],o:r[5],v:r[6],a:r[8],ti:r[9]}));
+  const day={};for(const k in D.day){const x=D.day[k];day[k]={n:x[0],h:x[1],g:x[2],o:x[3],v:x[4]}}
+  const sum=(arr)=>arr.reduce((a,s)=>({n:a.n+1,h:a.h+s.hrs,g:a.g+s.g,o:a.o+s.o,v:a.v+s.v}),{n:0,h:0,g:0,o:0,v:0});
+  const todayS=ls.filter(s=>s.date===today);
+  const tday=sum(todayS);
+  if(!day[yday]){const y=ls.filter(s=>s.date===yday);if(y.length)day[yday]=sum(y)}
+  if(todayS.length)day[today]=tday;
+  const allSes=[...ls.filter(s=>s.date===today),...ses];
+  const last30=Object.keys(day).filter(k=>k<today&&k>=add(today,-30));
+  const d30={n:0,h:0,g:0,o:0,v:0};last30.forEach(k=>{const x=day[k];for(const f in d30)d30[f]+=x[f]});
+  return{now,today,yday,nowH,ls,ses,allSes,day,tday,todayS,d30,days30:last30.length||1};
+}
+
+function render(){
+  const m=model();const {today,yday,tday,d30,days30,day}=m;
+  const avg=d30.g/days30,gph30=d30.h?d30.g/d30.h:null;
+  const live=m.ls.find(s=>s.on&&s.date>=yday);
+  $('stamp').textContent='อัปเดตล่าสุด '+dLabel(m.now.slice(0,10))+' '+m.now.slice(11,16)+' น. · ข้อมูลย้อนหลังครบถึง '+dLabel(D.last);
+  $('footStamp').textContent='ข้อมูลระหว่างวัน ณ '+m.now.replace('T',' ')+' · ข้อมูลรายวันดึงเมื่อ '+D.pulled;
+  $('livebadge').innerHTML=live?'<span class="live-pill"><i></i>กำลังไลฟ์</span> <span style="color:#dbe6ff;font-size:14px">'+esc(live.ti)+' · เริ่ม '+hm(live.st)+' · ทีม '+esc(live.team)+'</span>':'<span class="off-pill">ตอนนี้ไม่มีไลฟ์</span>';
+  $('todayBig').textContent=tday.n?N(tday.g)+' ฿':'ยังไม่มียอด';
+  const exp=avg; const tp=tday.g/(exp||1)-1;
+  $('todaySub').innerHTML=tday.n?'ทำได้ '+P(tday.g/(avg||1))+' ของยอดเฉลี่ยทั้งวัน ('+M(avg)+' ฿) · ยังไม่จบวัน':'ยังไม่มีรอบไลฟ์ของวันนี้ในข้อมูลล่าสุด';
+  $('todayKv').innerHTML=[['ออเดอร์',N(tday.o)],['ผู้ชม',N(tday.v)],['ชั่วโมงไลฟ์',tday.h?tday.h.toFixed(1):'—'],['ยอด/ชั่วโมง',tday.h?M(tday.g/tday.h):'—']].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
+  const tl=m.allSes.filter(s=>s.date>=yday).sort((a,b)=>(b.date+String(b.st).padStart(5,'0'))>(a.date+String(a.st).padStart(5,'0'))?1:-1);
+  $('todayList').innerHTML=tl.length?tl.map(s=>'<li><span class="t">'+(s.date===today?'วันนี้':'เมื่อวาน')+' '+hm(s.st)+'–'+hm(s.st+s.hrs)+'</span><span class="n">'+(s.on?'<span class="live-pill" style="font-size:11px;padding:0 7px">LIVE</span> ':'')+esc(s.ti)+' · '+esc(s.team)+'</span><span class="g">'+M(s.g)+'</span></li>').join(''):'<li><span class="n">ยังไม่มีรอบไลฟ์</span></li>';
+  // KPIs
+  const yd=day[yday];const ym=today.slice(0,7);const dim=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7),0)).getUTCDate();
+  let mtd=0,mh=0;Object.keys(day).forEach(k=>{if(k.startsWith(ym)){mtd+=day[k].g;mh+=day[k].h}});
+  const el=+today.slice(8,10)-1+Math.min(1,m.nowH/24);const proj=el>0?mtd/el*dim:null;
+  const pm=add(ym+'-01',-1).slice(0,7);const pmv=D.month[pm]?D.month[pm][2]:null;
+  const k=[['เมื่อวาน (ทั้งวัน)',yd?N(yd.g)+' ฿':'—',yd?'<span class="'+cls(yd.g/avg-1)+'">'+S(yd.g/avg-1)+'</span> เทียบเฉลี่ย 30 วัน · '+N(yd.o)+' ออเดอร์':''],
+    ['เดือนนี้สะสม',M(mtd)+' ฿','ถ้ายังเป็นแบบนี้จบเดือน ~'+M(proj)+(pmv?' (<span class="'+cls(proj/pmv-1)+'">'+S(proj/pmv-1)+'</span> จากเดือนก่อน)':'')],
+    ['ยอดต่อชั่วโมง 30 วัน',gph30?M(gph30)+' ฿':'—','<span class="'+(gph30>=GPH?'up':'down')+'">'+P(gph30/GPH)+'</span> ของมาตรฐานปี 2027 (24.7K)'],
+    ['ชั่วโมงไลฟ์ต่อวัน (30 วัน)',(d30.h/days30).toFixed(1)+' ชม.','แผนปี 2027 เฉลี่ย '+(PLAN.tot.hrs/365).toFixed(1)+' ชม./วัน']];
+  $('kpis').innerHTML=k.map(([a,b,c])=>'<div class="kpi"><div class="lab">'+a+'</div><div class="v">'+b+'</div><div class="s">'+c+'</div></div>').join('');
+  $('headline').textContent=live?'กำลังไลฟ์อยู่ · วันนี้ทำได้ '+M(tday.g)+' บาท':tday.n?'วันนี้ไลฟ์ได้ '+M(tday.g)+' บาท จาก '+tday.n+' รอบ':'ยอดไลฟ์ Shopee ของ Warrix';
+  renderAlerts(m,{avg,gph30,proj,pmv,mtd});renderTrend(m,avg);renderTeams(m);renderTiming();renderProducts();renderMonths(m);renderPlan(m,{gph30,proj,mh,dim,el});
+}
+
+function renderAlerts(m,x){
+  const A=[];const w=D.win.d30;
+  const r=x.gph30/GPH;A.push([r>=1?'g':r>=.8?'a':'r','ยอดต่อชั่วโมง '+M(x.gph30)+' ฿ = '+P(r)+' ของมาตรฐาน 2027',r>=1?'ทำได้ตามมาตรฐานแล้ว รักษารูปแบบรอบที่ได้ผล':'ต้องเพิ่มอีก '+M(GPH-x.gph30)+' ฿/ชม. ถึงจะได้ตามเป้า','ดูรอบที่ยอดต่อชั่วโมงสูงสุดด้านล่าง แล้วใช้สินค้า/โปร/ช่วงเวลาเดียวกันซ้ำ']);
+  const hpd=m.d30.h/m.days30,ph=PLAN.tot.hrs/365;A.push([hpd>=ph?'g':hpd>=ph*.75?'a':'r','ไลฟ์เฉลี่ย '+hpd.toFixed(1)+' ชม./วัน จากแผน '+ph.toFixed(1)+' ชม.',hpd>=ph?'ชั่วโมงพอแล้ว':'ปี 2027 ต้องไลฟ์เพิ่ม ~'+(ph-hpd).toFixed(1)+' ชม./วัน (หรือเพิ่มยอดต่อชั่วโมงแทน)','เติมรอบในช่วงเวลาที่ยอดต่อชั่วโมงสูงแต่ยังไลฟ์น้อย']);
+  const B=Object.entries(w.band).filter(([,v])=>v[0]>=3).map(([k,v])=>({b:+k,h:v[0],gph:v[1]/v[0]}));
+  if(B.length){B.sort((a,b)=>b.gph-a.gph);const best=B[0],avgH=B.reduce((s,b)=>s+b.h,0)/B.length;A.push([best.h<avgH?'a':'g','ช่วงที่ขายดีที่สุด '+hm(best.b)+'–'+hm(best.b+2)+' ('+M(best.gph)+' ฿/ชม.)',best.h<avgH?'แต่ไลฟ์ช่วงนี้แค่ '+best.h.toFixed(0)+' ชม. ใน 30 วัน น้อยกว่าช่วงอื่น':'ไลฟ์ช่วงนี้สม่ำเสมอดีแล้ว '+best.h.toFixed(0)+' ชม. ใน 30 วัน',best.h<avgH?'เพิ่มรอบในช่วงนี้ก่อนช่วงอื่น':'รักษาไว้ และใช้ host ที่เก่งที่สุดช่วงนี้'])}
+  const t=w.team;if(t.A&&t.MC){const ga=t.A[2]/t.A[1],gm=t.MC[2]/t.MC[1];const lo=ga<gm?'A':'MC',hi=lo==='A'?'MC':'A',gap=Math.min(ga,gm)/Math.max(ga,gm);A.push([gap>=.85?'g':gap>=.6?'a':'r','ทีม '+lo+' ทำยอด/ชม. '+P(gap)+' ของทีม '+hi,'ทีม A '+M(ga)+' vs ทีม MC '+M(gm)+' ฿/ชม. (30 วัน)','ให้ทีม '+lo+' ใช้ลำดับสินค้าและโปรของรอบที่ดีที่สุดของทีม '+hi]);}
+  if(x.pmv&&x.proj){const r2=x.proj/x.pmv-1;A.push([r2>=0?'g':r2>-.1?'a':'r','คาดว่าเดือนนี้จบ '+M(x.proj)+' ฿ ('+S(r2)+' จากเดือนก่อน)','คิดจากยอดสะสม '+M(x.mtd)+' ÷ วันที่ผ่านไป × วันทั้งเดือน (ยังไม่รวมผลวันแคมเปญที่เหลือ)',r2>=0?'ดันวันแคมเปญที่เหลือให้เต็ม':'วางรอบพิเศษในวันแคมเปญที่เหลือของเดือน']);}
+  const fix=prodSets().fix[0];if(fix)A.push(['a','สินค้าคนกดเยอะแต่ซื้อน้อย: '+fix[0],N(fix[2])+' คลิก แต่ซื้อ '+P(fix[6]/fix[2],1)+' ของคลิก','เช็คราคา โปร ไซซ์ และสต็อกของตัวนี้']);
+  const rank={r:0,a:1,g:2};A.sort((a,b)=>rank[a[0]]-rank[b[0]]);
+  $('alertList').innerHTML=A.map(a=>'<div class="al '+a[0]+'"><b>'+esc(a[1])+'</b><div class="d">'+esc(a[2])+'</div><div class="do">→ '+esc(a[3])+'</div></div>').join('');
+}
+
+function renderTrend(m,avg){
+  const days=[];for(let i=59;i>=0;i--)days.push(add(m.today,-i));
+  const rows=days.map(d=>({d,g:m.day[d]?m.day[d].g:0,t:dtype(d),today:d===m.today}));
+  const ma=rows.map((r,i)=>{const s=rows.slice(Math.max(0,i-6),i+1).filter(x=>!x.today);return s.length?s.reduce((a,b)=>a+b.g,0)/s.length:null});
+  const best=rows.reduce((a,b)=>b.g>a.g?b:a,rows[0]);
+  $('trendLede').textContent='เฉลี่ย 30 วัน '+M(avg)+' ฿/วัน · วันที่ดีที่สุดใน 60 วัน '+dLabel(best.d)+' ('+M(best.g)+' ฿) · วันแคมเปญทำยอดได้หลายเท่าของวันปกติ';
+  const el=$('dayChart');
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight,ml=46,mb=26,mt=10,mr=8;const top=Math.max(...rows.map(r=>r.g))*1.08||1;const bw=(W-ml-mr)/rows.length;const y=(v)=>mt+(H-mt-mb)*(1-v/top);
+    let s='';for(let i=0;i<=4;i++){const v=top*i/4,yy=y(v);s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(yy+4)+'" text-anchor="end">'+M(v)+'</text>'}
+    rows.forEach((r,i)=>{const x=ml+i*bw+bw*.12,h=H-mb-y(r.g);s+='<rect x="'+x+'" y="'+y(r.g)+'" width="'+Math.max(1,bw*.76)+'" height="'+Math.max(0,h)+'" rx="2" fill="'+(r.today?'var(--bar2)':r.t==='AWO'?'var(--bar)':'#e5262e')+'"><title>'+dLabel(r.d)+' · '+DTN[r.t]+' · '+N(r.g)+' บาท</title></rect>'});
+    let p='';ma.forEach((v,i)=>{if(v==null)return;p+=(p?'L':'M')+(ml+i*bw+bw/2).toFixed(1)+' '+y(v).toFixed(1)});s+='<path d="'+p+'" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+    const every=W<520?15:7;rows.forEach((r,i)=>{if((59-i)%every===0)s+='<text x="'+(ml+i*bw+bw/2)+'" y="'+(H-8)+'" text-anchor="middle">'+dLabel(r.d)+'</text>'});
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+s+'</svg>'};
+  draw();new ResizeObserver(draw).observe(el);
+}
+
+function renderTeams(m){
+  const t=D.win[win].team;const tot=['A','MC'].filter(k=>t[k]);
+  const row=(k,x)=>'<tr><td class="l">ทีม '+k+'</td><td>'+N(x[0])+'</td><td>'+N(x[1])+'</td><td>'+M(x[2])+'</td><td><b>'+M(x[2]/x[1])+'</b></td><td>'+N(x[3])+'</td><td>'+P(x[3]/x[4],2)+'</td><td>'+M(x[2]/x[0])+'</td></tr>';
+  $('teamTable').innerHTML='<thead><tr><th class="l">ทีม</th><th>รอบ</th><th>ชั่วโมง</th><th>ยอดขาย</th><th>ยอด/ชม.</th><th>ออเดอร์</th><th>อัตราซื้อ</th><th>ยอด/รอบ</th></tr></thead><tbody>'+tot.map(k=>row(k,t[k])).join('')+'</tbody>';
+  const S1=m.ses.filter(s=>s.hrs>=1).map(s=>({...s,gph:s.g/s.hrs}));
+  const tb=(arr)=>'<thead><tr><th class="l">วัน เวลา</th><th class="l">รอบ</th><th>ยอด/ชม.</th><th>ยอด</th><th>อัตราซื้อ</th></tr></thead><tbody>'+arr.map(s=>'<tr><td class="l">'+dLabel(s.date)+' '+hm(s.st)+'</td><td class="l w">'+esc(s.ti)+' · '+esc(s.team)+'</td><td><b>'+M(s.gph)+'</b></td><td>'+M(s.g)+'</td><td>'+P(s.o/s.v,1)+'</td></tr>').join('')+'</tbody>';
+  $('topSes').innerHTML=tb([...S1].sort((a,b)=>b.gph-a.gph).slice(0,8));
+  $('lowSes').innerHTML=tb([...S1].sort((a,b)=>a.gph-b.gph).slice(0,6));
+}
+
+function bars(id,items,fmt){const mx=Math.max(...items.map(i=>i.v))||1;const bi=items.reduce((a,b,i)=>b.v>items[a].v?i:a,0);
+  $(id).innerHTML=items.map((i,k)=>'<div class="row"><span>'+esc(i.l)+'</span><span class="tr" title="'+esc(fmt(i.v))+'"><span class="'+(k===bi?'best':'')+'" style="width:'+(i.v/mx*100).toFixed(1)+'%"></span></span><span class="val">'+fmt(i.v)+'<br><small style="color:var(--mut)">'+esc(i.s)+'</small></span></div>').join('')}
+function renderTiming(){
+  const w=D.win.d30;
+  const B=Object.entries(w.band).filter(([,v])=>v[0]>=1).map(([k,v])=>({l:hm(+k)+'–'+hm(+k+2),v:v[1]/v[0],s:v[0].toFixed(0)+' ชม.'})).sort((a,b)=>a.l<b.l?-1:1);
+  bars('bandRows',B,(v)=>M(v));
+  bars('wdRows',[0,1,2,3,4,5,6].filter(i=>w.wd[i]).map(i=>({l:WD[i],v:w.wd[i][2]/w.wd[i][1],s:w.wd[i][1].toFixed(0)+' ชม.'})),(v)=>M(v));
+  const best=[...B].sort((a,b)=>b.v-a.v)[0];if(best)$('timingTitle').textContent='ไลฟ์ช่วง '+best.l+' ได้ยอดต่อชั่วโมงดีที่สุด';
+  $('dtTable').innerHTML='<thead><tr><th class="l">ประเภทวัน</th><th>รอบ</th><th>ชม.</th><th>ยอด/ชม.</th><th>อัตราซื้อ</th></tr></thead><tbody>'+['DDAY','MIDMONTH','PAYDAY','AWO'].filter(k=>w.dt[k]).map(k=>{const x=w.dt[k];return'<tr><td class="l">'+DTN[k]+'</td><td>'+x[0]+'</td><td>'+N(x[1])+'</td><td><b>'+M(x[2]/x[1])+'</b></td><td>'+P(x[3]/x[4],2)+'</td></tr>'}).join('')+'</tbody>';
+}
+
+function prodSets(){
+  const p=D.prod.filter(r=>r[2]>=200);const cv=(r)=>r[6]/r[2];
+  const med=(a)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)]||0};
+  const mc=med(p.map(cv)),mk=med(p.map(r=>r[2]));
+  const push=p.filter(r=>cv(r)>mc*1.2&&r[2]<mk*1.5).sort((a,b)=>cv(b)-cv(a)).slice(0,6);
+  const fix=p.filter(r=>r[2]>=mk&&cv(r)<mc*.75).sort((a,b)=>b[2]-a[2]).slice(0,6);
+  return{star:D.prod.slice(0,6),push,fix,mc};
+}
+function renderProducts(){
+  const s=prodSets();const top10=D.prod.slice(0,10).reduce((a,r)=>a+r[5],0);
+  $('prodLede').textContent='30 วันล่าสุด · ขายผ่านไลฟ์รวม '+M(D.prodTotal)+' ฿ จาก '+N(D.prodN)+' สินค้า · 10 อันดับแรกคิดเป็น '+P(top10/D.prodTotal)+' ของยอด';
+  const li=(arr,f)=>'<ol>'+arr.map(r=>'<li><b>'+esc(r[0])+'</b> <span>'+esc(r[1])+'</span><br>'+f(r)+'</li>').join('')+'</ol>';
+  $('prodLists').innerHTML='<div class="card"><h3>ขายดีในไลฟ์</h3>'+li(s.star,r=>M(r[5])+' ฿ · '+N(r[4])+' ชิ้น')+'</div>'+
+   '<div class="card"><h3 class="up">ควรดันเพิ่ม</h3>'+(s.push.length?li(s.push,r=>'ซื้อ '+P(r[6]/r[2],1)+' ของคลิก · '+N(r[2])+' คลิก'):'<p class="note">ยังไม่มีตัวที่เข้าเกณฑ์</p>')+'</div>'+
+   '<div class="card"><h3 class="down">ต้องแก้</h3>'+(s.fix.length?li(s.fix,r=>N(r[2])+' คลิก · ซื้อ '+P(r[6]/r[2],1)):'<p class="note">ยังไม่มีตัวที่เข้าเกณฑ์</p>')+'</div>';
+  const tag=(r)=>s.push.includes(r)?'<span class="tag up">ดันเพิ่ม</span>':s.fix.includes(r)?'<span class="tag down">ต้องแก้</span>':'';
+  $('prodTable').innerHTML='<thead><tr><th class="l">#</th><th class="l">สินค้า</th><th>ยอดขาย</th><th>ชิ้น</th><th>คลิก</th><th>ใส่ตะกร้า</th><th>ซื้อ/คลิก</th><th class="l">สถานะ</th></tr></thead><tbody>'+D.prod.slice(0,20).map((r,i)=>'<tr><td class="l">'+(i+1)+'</td><td class="l w"><b>'+esc(r[0])+'</b> '+esc(r[1])+'</td><td>'+M(r[5])+'</td><td>'+N(r[4])+'</td><td>'+N(r[2])+'</td><td>'+N(r[3])+'</td><td>'+P(r[6]/r[2],1)+'</td><td class="l">'+tag(r)+'</td></tr>').join('')+'</tbody>';
+}
+
+function renderMonths(m){
+  const ks=Object.keys(D.month).sort().slice(-12);const rows=ks.map(k=>{const x=D.month[k];return{k,g:x[2],h:x[1],cur:k===m.today.slice(0,7)}});
+  const best=rows.reduce((a,b)=>b.g>a.g?b:a,rows[0]);
+  $('monLede').textContent='12 เดือนล่าสุด · เดือนที่ดีที่สุด '+TH[+best.k.slice(5)-1]+' '+best.k.slice(0,4)+' ('+M(best.g)+' ฿) · เดือนปัจจุบันยังไม่จบ (ข้อมูลถึง '+dLabel(D.last)+')';
+  const el=$('monChart');
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight,ml=46,mb=40,mt=22,mr=8;const top=Math.max(...rows.map(r=>r.g))*1.12||1;const bw=(W-ml-mr)/rows.length;const y=(v)=>mt+(H-mt-mb)*(1-v/top);
+    let s='';for(let i=0;i<=4;i++){const v=top*i/4;s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+M(v)+'</text>'}
+    rows.forEach((r,i)=>{const x=ml+i*bw+bw*.18;s+='<rect x="'+x+'" y="'+y(r.g)+'" width="'+bw*.64+'" height="'+(H-mb-y(r.g))+'" rx="3" fill="'+(r.cur?'var(--bar2)':'var(--bar)')+'"><title>'+r.k+' · '+N(r.g)+' บาท · '+N(r.h)+' ชม.</title></rect>';
+      if(W>=520)s+='<text x="'+(x+bw*.32)+'" y="'+(y(r.g)-6)+'" text-anchor="middle">'+M(r.g)+'</text>';
+      s+='<text x="'+(x+bw*.32)+'" y="'+(H-22)+'" text-anchor="middle">'+TH[+r.k.slice(5)-1]+'</text>';if(W>=520||i%3===0)s+='<text x="'+(x+bw*.32)+'" y="'+(H-6)+'" text-anchor="middle">'+M(r.g/r.h)+'/ชม.</text>'});
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+s+'</svg>'};
+  draw();new ResizeObserver(draw).observe(el);
+}
+
+function renderPlan(m,x){
+  const mi=+m.today.slice(5,7)-1;const tgt=PLAN.gmv[mi];
+  $('planLede').innerHTML='เป้าปี 2027: ยอดไลฟ์ (GMV) <b>'+M(PLAN.tot.gmv)+'</b> บาท · '+N(PLAN.tot.hrs)+' ชั่วโมง · '+N(PLAN.tot.slots)+' Slot · ~24.7K บาท/ชม. · ถ้า'+TH[mi]+'ปีหน้าต้องได้ '+M(tgt)+' ตอนนี้'+TH[mi]+'นี้คาดว่าจะได้ ~'+M(x.proj)+' (<span class="'+(x.proj>=tgt?'up':'down')+'">'+P(x.proj/tgt)+'</span> ของระดับที่ต้องไปถึง)';
+  $('planTable').innerHTML='<thead><tr><th class="l">เดือน 2027</th><th>เป้ายอด</th><th>ชั่วโมง</th><th>Slot</th><th>ชม./วัน</th></tr></thead><tbody>'+PLAN.gmv.map((g,i)=>'<tr class="'+(i===mi?'hi':'')+'"><td class="l">'+TH[i]+'</td><td>'+M(g)+'</td><td>'+N(PLAN.hrs[i])+'</td><td>'+N(PLAN.slots[i])+'</td><td>'+(PLAN.hrs[i]/new Date(Date.UTC(2027,i+1,0)).getUTCDate()).toFixed(1)+'</td></tr>').join('')+'<tr class="hi"><td class="l">ทั้งปี</td><td>'+M(PLAN.tot.gmv)+'</td><td>'+N(PLAN.tot.hrs)+'</td><td>'+N(PLAN.tot.slots)+'</td><td>'+(PLAN.tot.hrs/365).toFixed(1)+'</td></tr></tbody>';
+  $('planTeams').innerHTML='<thead><tr><th class="l">ทีมในแผน</th><th>Slot/ปี</th><th>เป้า ฿/ชม.</th></tr></thead><tbody>'+PLAN.teams.map(t=>'<tr><td class="l">'+esc(t[0])+'</td><td>'+N(t[1])+'</td><td>'+M(t[2])+'</td></tr>').join('')+'</tbody>';
+  $('planDt').innerHTML='<thead><tr><th class="l">ประเภทวัน</th><th>วัน/ปี</th><th>Slot/วัน</th><th>เป้า ฿/ชม.</th></tr></thead><tbody>'+PLAN.dt.map(t=>'<tr><td class="l">'+esc(t[0])+'</td><td>'+N(t[1])+'</td><td>'+(+t[2]).toFixed(1)+'</td><td>'+M(t[3])+'</td></tr>').join('')+'</tbody>';
+}
+
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{win=b.dataset.w;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));if(D)renderTeams(model())}));
+load();
+setInterval(()=>{if(document.visibilityState==='visible')load()},10*60*1000);
+}
+</script>
+</body>
+</html>
